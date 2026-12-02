@@ -1,4 +1,4 @@
-# Watchlist Debug Lab · 第一节学生版
+# Watchlist Debug Lab
 
 这是一个有意保留缺陷的练习项目，不是生产服务。目标：按照接口契约修复现有行为，解释原因，并验证修改。Node.js >=20，零第三方依赖；使用 Node 内置 HTTP 服务，不需要学习 Express 配置。数据只存在内存中，重启后清空。
 
