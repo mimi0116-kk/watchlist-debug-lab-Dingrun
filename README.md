@@ -1,52 +1,50 @@
-# Watchlist Debug Lab · 第一节学生版
+# Dingrun · Backend Debug & OOD Labs
 
-这是一个有意保留缺陷的练习项目，不是生产服务。目标：按照接口契约修复现有行为，解释原因，并验证修改。Node.js >=20，零第三方依赖；使用 Node 内置 HTTP 服务，不需要学习 Express 配置。数据只存在内存中，重启后清空。
+多个独立项目组成的学生练习 monorepo，用于 60 分钟课堂与短作业。已有代码故意带缺陷；先读契约、复现和定位，再修改并验证。仅包含学生资料。
 
-## 开始
+## 项目入口
 
-在本目录运行：
+| 项目 | 技术栈 | 任务 | 起始测试结果 |
+| --- | --- | --- | --- |
+| [01 Watchlist](projects/01-node-watchlist/README.md) | JavaScript / Node 内置 HTTP | 重复添加、删除分支 | 5 通过 / 4 失败 |
+| [02 Notes](projects/02-express-notes/README.md) | JavaScript / Express 5 | 接入按用户限流 | 3 通过 / 3 失败 |
+| [03 Inventory](projects/03-spring-inventory/README.md) | Java 17+ / Spring Boot / Maven | 库存边界、错误映射 | 5 通过 / 3 失败 |
+| [04 Parking](projects/04-python-parking/README.md) | Python / OOD / unittest | 对象状态约束 | 5 通过 / 3 失败 |
+
+每个项目都有 README（行为契约）、HOMEWORK（A/B/C 档任务）、NOTES（调试记录）与自动测试。项目互相独立，无数据库，不需要同时安装所有技术栈。只运行老师当次指定项目。
+
+## 从第一课开始
+
+原项目已移动到 projects/01-node-watchlist，原有代码和测试保留。根目录兼容这些命令，无需安装依赖：
 
 ```sh
-node --version
+npm test
+npm start
+npm run test:duplicate
+npm run test:delete
+```
+
+后续项目：
+
+```sh
+# Express：先单独安装依赖
+cd projects/02-express-notes
+npm ci
 npm test
 npm start
 ```
 
-不需要 npm install。服务地址 http://127.0.0.1:3000。端口被占用时用 `PORT=3001 npm start`。停止服务按 Ctrl+C；改代码后重新启动。测试直接调用请求处理函数，不需要先启动服务。
+从仓库根目录也可用 `npm run test:02`、`npm run test:03`、`npm run test:04`。Java 需要先安装 JDK >=17 和 Maven >=3.6.3；Python >=3.10。端口分别是 3000、3001、3002，Python 项目是类库。首次 npm ci / Maven 运行需要联网下载依赖。
 
-## 接口契约
+不要对整个仓库执行 node --test；它会混合不同项目。根目录 npm test 仅运行第一课。起始测试的失败是题目的一部分，完成后当前项目全部通过；C 档要求自行添加测试。
 
-| 请求 | 场景 | 状态码与 JSON |
-| --- | --- | --- |
-| GET /watchlist | 查询 | 200，`{"items":[]}` 或实际条目 |
-| POST /watchlist | 新 symbol | 201，`{"item":{"id":"1","symbol":"AAPL","status":"watching"}}` |
-| POST /watchlist | symbol 已存在 | 409，`{"error":"ALREADY_EXISTS"}`，已有数据不变 |
-| POST /watchlist | 输入不合法 | 400，`{"error":"INVALID_SYMBOL"}`，数据不变 |
-| DELETE /watchlist/:id | ID 存在 | 204，无响应体，仅删除指定条目 |
-| DELETE /watchlist/:id | ID 不存在或已删除 | 404，`{"error":"ITEM_NOT_FOUND"}`，数据不变 |
-| 其他路由 | 未定义 | 404，`{"error":"NOT_FOUND"}` |
+## 课程与提交
 
-symbol 必须是 1–5 个大写英文字母，不做自动大小写转换。ID 是服务生成的字符串。不同 symbol 可以同时存在。暂不要求数据库、登录、限流或更新状态。
+- [学习路线](docs/LEARNING_PATH.md)
+- [作业提交方式](docs/SUBMISSION.md)
+- [作业进度表](docs/PROGRESS.md)
+- 每次作业建议选一个 B 档，15–25 分钟；C 档是选做。
 
-## 手动复现
+练习规则：不删除或弱化测试；修改前记录猜测，修改后记录验证。不要把密钥或个人数据提交到公开仓库。
 
-启动服务后，在另一个终端依次执行：
-
-```sh
-curl -i -X POST http://127.0.0.1:3000/watchlist -H 'Content-Type: application/json' -d '{"symbol":"AAPL"}'
-curl -i -X POST http://127.0.0.1:3000/watchlist -H 'Content-Type: application/json' -d '{"symbol":"AAPL"}'
-curl -i http://127.0.0.1:3000/watchlist
-curl -i -X DELETE http://127.0.0.1:3000/watchlist/999
-```
-
-## 工作方式
-
-先选一个失败场景，不必一次读完所有文件。修改前填写 NOTES.md：预期、实际、猜测、验证方式。修复业务行为，不修改测试来掩盖失败。完成一个问题后重跑相关测试，最后运行全部测试。
-
-```sh
-npm run test:duplicate
-npm run test:delete
-npm test
-```
-
-需要时可以查语法和命令；课堂第一轮先自行定位，不直接让 AI 生成整个补丁。完成后用自己的话解释：请求经过哪些函数？为什么原逻辑会失败？如何确认修改没有破坏正常路径？
+框架环境参考：[Express 5](https://expressjs.com/guide/migrating-5/) · [Spring Boot 3.5](https://docs.spring.io/spring-boot/3.5/system-requirements.html)。

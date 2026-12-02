@@ -1,15 +1,17 @@
 {
-  "name": "watchlist-debug-lab",
-  "version": "1.0.0",
+  "name": "dingrun-backend-labs",
   "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
   "scripts": {
-    "start": "node src/server.js",
-    "test": "node --test",
-    "test:duplicate": "node --test --test-name-pattern=duplicate",
-    "test:delete": "node --test --test-name-pattern=missing"
+    "test": "npm run test:01",
+    "start": "npm run start:01",
+    "test:01": "npm --prefix projects/01-node-watchlist test",
+    "start:01": "npm --prefix projects/01-node-watchlist start",
+    "test:duplicate": "npm --prefix projects/01-node-watchlist run test:duplicate",
+    "test:delete": "npm --prefix projects/01-node-watchlist run test:delete",
+    "test:02": "npm --prefix projects/02-express-notes test",
+    "start:02": "npm --prefix projects/02-express-notes start",
+    "test:03": "mvn -f projects/03-spring-inventory/pom.xml test",
+    "start:03": "mvn -f projects/03-spring-inventory/pom.xml spring-boot:run",
+    "test:04": "python3 -m unittest discover -s projects/04-python-parking/tests -v"
   }
 }
