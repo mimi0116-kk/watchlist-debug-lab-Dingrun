@@ -8,8 +8,10 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test",
+    "test": "node --test tests/*.test.js",
     "test:duplicate": "node --test --test-name-pattern=duplicate",
-    "test:delete": "node --test --test-name-pattern=missing"
+    "test:delete": "node --test --test-name-pattern=missing",
+    "test:spring": "mvn -f projects/02-spring-inventory/pom.xml test",
+    "start:spring": "mvn -f projects/02-spring-inventory/pom.xml spring-boot:run"
   }
 }
